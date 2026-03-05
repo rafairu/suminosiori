@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* 墨の栞 - Chinese Traditional Color System meets Japanese Zen */
+:root {
+  /* Xuan Paper Cream - 宣纸色 */
+  --background: oklch(0.965 0.008 85);
+  --foreground: oklch(0.18 0.01 50);
+
+  /* Card: slightly warmer cream */
+  --card: oklch(0.975 0.006 85);
+  --card-foreground: oklch(0.18 0.01 50);
+
+  --popover: oklch(0.975 0.006 85);
+  --popover-foreground: oklch(0.18 0.01 50);
+
+  /* Primary: Ink Black - 墨色 */
+  --primary: oklch(0.20 0.01 50);
+  --primary-foreground: oklch(0.965 0.008 85);
+
+  /* Secondary: Warm Stone - 石色 */
+  --secondary: oklch(0.93 0.01 80);
+  --secondary-foreground: oklch(0.25 0.01 50);
+
+  /* Muted: Light Parchment */
+  --muted: oklch(0.94 0.008 85);
+  --muted-foreground: oklch(0.50 0.01 50);
+
+  /* Accent: Cinnabar Red - 朱砂 */
+  --accent: oklch(0.55 0.18 25);
+  --accent-foreground: oklch(0.98 0.005 85);
+
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  /* Border: subtle ink wash */
+  --border: oklch(0.88 0.008 80);
+  --input: oklch(0.90 0.008 80);
+  --ring: oklch(0.55 0.18 25);
+
+  /* Charts: Traditional Chinese palette */
+  --chart-1: oklch(0.55 0.18 25);   /* Cinnabar Red 朱砂 */
+  --chart-2: oklch(0.40 0.08 240);  /* Indigo Blue 靛蓝 */
+  --chart-3: oklch(0.55 0.10 155);  /* Jade Green 翡翠 */
+  --chart-4: oklch(0.70 0.12 80);   /* Gold 金色 */
+  --chart-5: oklch(0.35 0.02 50);   /* Ink 墨 */
+
+  --radius: 0.375rem;
+
+  --sidebar: oklch(0.97 0.006 85);
+  --sidebar-foreground: oklch(0.18 0.01 50);
+  --sidebar-primary: oklch(0.20 0.01 50);
+  --sidebar-primary-foreground: oklch(0.965 0.008 85);
+  --sidebar-accent: oklch(0.93 0.01 80);
+  --sidebar-accent-foreground: oklch(0.25 0.01 50);
+  --sidebar-border: oklch(0.88 0.008 80);
+  --sidebar-ring: oklch(0.55 0.18 25);
+
+  /* Custom semantic tokens */
+  --ink: oklch(0.18 0.01 50);
+  --cinnabar: oklch(0.55 0.18 25);
+  --jade: oklch(0.55 0.10 155);
+  --indigo: oklch(0.40 0.08 240);
+  --gold: oklch(0.70 0.12 80);
+  --xuan-paper: oklch(0.965 0.008 85);
+  --warm-cream: oklch(0.945 0.012 80);
+}
+
+@theme inline {
+  --font-sans: 'Noto Serif JP', 'Noto Serif SC', serif;
+  --font-serif: 'Noto Serif JP', 'Noto Serif SC', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ink: var(--ink);
+  --color-cinnabar: var(--cinnabar);
+  --color-jade: var(--jade);
+  --color-indigo: var(--indigo);
+  --color-gold: var(--gold);
+  --color-xuan-paper: var(--xuan-paper);
+  --color-warm-cream: var(--warm-cream);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for zen aesthetic */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--xuan-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Ink brush animation */
+@keyframes ink-fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes brush-stroke {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.animate-ink-fade {
+  animation: ink-fade 0.8s ease-out forwards;
+}
+
+.animate-brush-stroke {
+  animation: brush-stroke 1.5s ease-out forwards;
+}
+
+/* Stagger children animation */
+.stagger-children > * {
+  opacity: 0;
+  animation: ink-fade 0.6s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
